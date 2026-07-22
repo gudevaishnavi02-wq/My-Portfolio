@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { playClickSound } from '../utils/audio';
 import { ArrowRight, Mail, Phone, Github, Linkedin, FolderGit2, Sparkles, Layers, Cpu, Server, Code, FileDown } from 'lucide-react';
-import vaishnaviProfile from '../assets/images/vaishnavi_profile_1784566767309.jpg';
+import vaishnaviProfile from '../assets/images/Profile_photo.png';
 
 interface HomeSectionProps {
   onNavigateToProjects: () => void;
@@ -114,7 +114,7 @@ export function HomeSection({ onNavigateToProjects, onNavigateToContact, onOpenR
                 <img 
                   src={vaishnaviProfile} 
                   alt="Vaishnavi Gude" 
-                  className="w-full h-full object-cover transform hover:scale-105 transition duration-500"
+                  className="w-full h-full object-contain object-top transform hover:scale-105 transition duration-500"
                   referrerPolicy="no-referrer"
                 />
               </div>
