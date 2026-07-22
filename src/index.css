@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+html {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-sans);
+  letter-spacing: -0.01em;
+}
+
+@keyframes laser-scan {
+  0% { top: 0%; }
+  50% { top: 100%; }
+  100% { top: 0%; }
+}
+
+@keyframes network-packet-right {
+  0% { left: 0%; transform: translateX(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { left: calc(100% - 80px); transform: translateX(0); opacity: 0; }
+}
+
+@keyframes network-packet-left {
+  0% { right: 0%; transform: translateX(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { right: calc(100% - 80px); transform: translateX(0); opacity: 0; }
+}
+
+@keyframes fade-in-up {
+  0% { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-up {
+  0% { transform: scale(0.96); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fade-in {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.animate-laser-scan {
+  animation: laser-scan 1.5s ease-in-out infinite;
+}
+
+.animate-network-packet-right {
+  animation: network-packet-right 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-network-packet-left {
+  animation: network-packet-left 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-scale-up {
+  animation: scale-up 0.3s cubic-bezier(0.34, 1.45, 0.64, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.2s ease-out forwards;
+}
+
+/* Custom laser animation */
+@keyframes laser-scan-y {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(54px); }
+  100% { transform: translateY(0); }
+}
+
+/* Add custom styles to align animations inside component easily */
+div[style*="laser-scan"] {
+  animation: laser-scan-y 1.4s ease-in-out infinite;
+}
+
+div[style*="network-packet-right"] {
+  animation: network-packet-right 1s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+}
+
+div[style*="network-packet-left"] {
+  animation: network-packet-left 1s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+}
